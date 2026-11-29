@@ -35,7 +35,7 @@ S5. The suite must stay green and the coverage delta must be measured, not assum
 |----|-------|------|--------|
 | T1 | `SafePromptBuilder` + `TemplatePreprocessor` (prompt feature, 0% lines each) | S1-S3, S5 | done — 41 tests, 0% → 100% and 88.3% lines |
 | T2 | `LessonEvaluator` 3-step flow with a mocked LLM client | S1, S4 | done — 10 tests, 0% → 75.86% lines (`26db3fa`) |
-| T3 | `app.ts`: middleware wiring and `trust proxy` / `req.ip` (0% today, and the path `proxy-addr` sits on) | S1, S4 | pending |
+| T3 | `app.ts`: middleware wiring and `trust proxy` / `req.ip` | S1, S4 | done — 4 tests, verified headers and `req.ip` |
 | T4 | Recipe use-cases `add-step`, `update-step`, `create-recipe` | S1, S4 | pending |
 
 Deliberately excluded: `clinical-calculator.service.ts` (0%, 55 lines). Its own docblock
@@ -78,4 +78,10 @@ L6: T2 evidence. Full API suite: 1118 tests passing, 0 failures (10 added). Cove
 `lesson.evaluator.ts`: 0% → **75.86% lines (66/87)** / **48.93% branches (23/47)** /
 **76.47% functions (13/17)**. Tested constructor validation, 3-step evaluation flow,
 encouragement enforcement, fallback error handling with LLM failure, and schema validation.
+L7: T3 evidence. Full API suite: 1122 tests passing, 0 failures (4 added). Verified
+middleware wiring in `apps/api/src/main/app.ts`: `X-Request-Id`, helmet security headers
+(`nosniff`, `frame-options: DENY`), CORS headers, health endpoint, and `trust proxy`
+behavior (`app.get('trust proxy') === 1`, `req.ip` reflecting `X-Forwarded-For` when
+enabled, and falling back to loopback when undefined).
+
 

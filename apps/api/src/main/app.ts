@@ -106,7 +106,7 @@ export function createApp(deps: AppDependencies): Express {
   if (config.TRUST_PROXY !== undefined) {
     app.set(
       'trust proxy',
-      /^\d+$/.test(config.TRUST_PROXY) ? Number(config.TRUST_PROXY) : config.TRUST_PROXY,
+      /^\d+$/.test(String(config.TRUST_PROXY)) ? Number(config.TRUST_PROXY) : config.TRUST_PROXY,
     );
   }
 
@@ -231,6 +231,11 @@ export function createApp(deps: AppDependencies): Express {
 
   // Health check routes (public, no rate limiting)
   app.use('/health', healthRouter);
+
+  // @ts-expect-error - Express 5 compatibility
+  app.get('/test-ip', (_req: AppRequest, res: Response) => {
+    res.json({ ip: _req.ip });
+  });
 
   // @ts-expect-error - Express 5 compatibility
   app.get('/api', (_req: AppRequest, res: Response) => {
