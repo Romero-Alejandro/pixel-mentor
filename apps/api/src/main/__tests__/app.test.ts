@@ -95,22 +95,73 @@ describe('App Integration Tests (app.ts)', () => {
   });
 
   it('should configure trust proxy when TRUST_PROXY is defined and respect X-Forwarded-For', async () => {
-    const app = createTestApp({ TRUST_PROXY: '1' } as unknown as Partial<Config>);
-    expect(app.get('trust proxy')).toBe(1);
+    let capturedIp: string | undefined;
+    const spyLogger = {
+      ...mockLogger,
+      child: jest.fn().mockImplementation((bindings: unknown) => {
+        if (bindings && typeof bindings === 'object' && 'ip' in bindings) {
+          capturedIp = (bindings as { ip?: string }).ip;
+        }
+        return mockLogger;
+      }),
+    } as unknown as pino.Logger;
 
-    const res = await request(app).get('/test-ip').set('X-Forwarded-For', '203.0.113.195');
+    const app = createApp({
+      config: { ...mockConfig, TRUST_PROXY: '1' },
+      logger: spyLogger,
+      auth: mockAuth,
+      recipe: mockRecipe,
+      session: mockSession,
+      gamification: mockGamification,
+      class: mockClass,
+      tts: mockTts,
+      group: mockGroup,
+      clinical: mockClinical,
+      orchestrateUseCase: mockOrchestrateUseCase,
+      startRecipeUseCase: mockStartRecipeUseCase,
+      lessonCompletionService: mockLessonCompletionService,
+    });
+
+    const res = await request(app).get('/api').set('X-Forwarded-For', '203.0.113.195');
 
     expect(res.status).toBe(200);
-    expect(res.body.ip).toBe('203.0.113.195');
+    expect(app.get('trust proxy')).toBe(1);
+    expect(capturedIp).toBe('203.0.113.195');
   });
 
   it('should not trust X-Forwarded-For when TRUST_PROXY is undefined', async () => {
-    const app = createTestApp({ TRUST_PROXY: undefined } as unknown as Partial<Config>);
-    const res = await request(app).get('/test-ip').set('X-Forwarded-For', '203.0.113.195');
+    let capturedIp: string | undefined;
+    const spyLogger = {
+      ...mockLogger,
+      child: jest.fn().mockImplementation((bindings: unknown) => {
+        if (bindings && typeof bindings === 'object' && 'ip' in bindings) {
+          capturedIp = (bindings as { ip?: string }).ip;
+        }
+        return mockLogger;
+      }),
+    } as unknown as pino.Logger;
+
+    const app = createApp({
+      config: { ...mockConfig, TRUST_PROXY: undefined },
+      logger: spyLogger,
+      auth: mockAuth,
+      recipe: mockRecipe,
+      session: mockSession,
+      gamification: mockGamification,
+      class: mockClass,
+      tts: mockTts,
+      group: mockGroup,
+      clinical: mockClinical,
+      orchestrateUseCase: mockOrchestrateUseCase,
+      startRecipeUseCase: mockStartRecipeUseCase,
+      lessonCompletionService: mockLessonCompletionService,
+    });
+
+    const res = await request(app).get('/api').set('X-Forwarded-For', '203.0.113.195');
 
     expect(res.status).toBe(200);
-    expect(res.body.ip).not.toBe('203.0.113.195');
-    expect(['127.0.0.1', '::ffff:127.0.0.1', '::1']).toContain(res.body.ip);
+    expect(app.get('trust proxy')).toBe(false);
+    expect(['127.0.0.1', '::ffff:127.0.0.1', '::1']).toContain(capturedIp);
   });
 
   it('should respond to health endpoint', async () => {

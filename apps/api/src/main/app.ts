@@ -233,11 +233,6 @@ export function createApp(deps: AppDependencies): Express {
   app.use('/health', healthRouter);
 
   // @ts-expect-error - Express 5 compatibility
-  app.get('/test-ip', (_req: AppRequest, res: Response) => {
-    res.json({ ip: _req.ip });
-  });
-
-  // @ts-expect-error - Express 5 compatibility
   app.get('/api', (_req: AppRequest, res: Response) => {
     res.json({
       name: 'Pixel Mentor API',

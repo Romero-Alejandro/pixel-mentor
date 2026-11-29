@@ -225,7 +225,7 @@ describe('LessonEvaluatorUseCase (T2 coverage tests)', () => {
       expect(result.score).toBe(0);
     });
 
-    it('rethrows SchemaValidationError directly', async () => {
+    it('returns fallback result when SchemaValidationError occurs', async () => {
       mockLLMClient.executePrompt.mockResolvedValue('invalid-schema-output');
       mockSchemaValidator.validate.mockImplementation(() => {
         throw new SchemaValidationError(new z.ZodError([]));

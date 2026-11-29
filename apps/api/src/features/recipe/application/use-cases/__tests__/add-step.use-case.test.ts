@@ -8,6 +8,7 @@ import type { AtomRepository } from '@/features/knowledge/domain/ports/atom.repo
 import type { Recipe, RecipeStep } from '@/features/recipe/domain/entities/recipe.entity.js';
 import { CanonicalId } from '@/features/recipe/domain/value-objects/canonical-id.vo.js';
 import { SemanticVersion } from '@/features/recipe/domain/value-objects/semantic-version.vo.js';
+import { AtomType } from '@/features/knowledge/domain/entities/atom.entity.js';
 
 const createMockRecipe = (overrides: Partial<Recipe> = {}): Recipe => ({
   id: 'recipe-123',
@@ -86,7 +87,7 @@ describe('AddStepUseCase', () => {
         canonicalId: 'atom-content-123',
         title: 'Hello World',
         description: 'Auto-generated atom for content step.',
-        type: 'MICROLECTURE' as any,
+        type: AtomType.MICROLECTURE,
         locale: 'es-AR',
         difficulty: 1,
         version: '1.0.0',
@@ -134,7 +135,7 @@ describe('AddStepUseCase', () => {
         canonicalId: 'atom-content-123',
         title: 'Step title',
         description: 'Auto-generated atom for content step.',
-        type: 'MICROLECTURE' as any,
+        type: AtomType.MICROLECTURE,
         locale: 'es-AR',
         difficulty: 1,
         version: '1.0.0',
@@ -172,7 +173,7 @@ describe('AddStepUseCase', () => {
         canonicalId: 'atom-content-123',
         title: 'Step title',
         description: 'Auto-generated atom for content step.',
-        type: 'MICROLECTURE' as any,
+        type: AtomType.MICROLECTURE,
         locale: 'es-AR',
         difficulty: 1,
         version: '1.0.0',
@@ -209,7 +210,7 @@ describe('AddStepUseCase', () => {
         canonicalId: 'atom-activity-123',
         title: 'Do this activity',
         description: 'Auto-generated atom for activity step.',
-        type: 'MICROLECTURE' as any,
+        type: AtomType.MICROLECTURE,
         locale: 'es-AR',
         difficulty: 1,
         version: '1.0.0',

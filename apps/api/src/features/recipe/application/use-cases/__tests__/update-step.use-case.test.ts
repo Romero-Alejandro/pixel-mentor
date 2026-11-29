@@ -12,6 +12,7 @@ import type { AtomRepository } from '@/features/knowledge/domain/ports/atom.repo
 import type { Recipe, RecipeStep } from '@/features/recipe/domain/entities/recipe.entity.js';
 import { CanonicalId } from '@/features/recipe/domain/value-objects/canonical-id.vo.js';
 import { SemanticVersion } from '@/features/recipe/domain/value-objects/semantic-version.vo.js';
+import { AtomType, type Atom } from '@/features/knowledge/domain/entities/atom.entity.js';
 
 const createMockRecipe = (overrides: Partial<Recipe> = {}): Recipe => ({
   id: 'recipe-123',
@@ -91,7 +92,19 @@ describe('UpdateStepUseCase', () => {
 
       recipeRepository.findStepById.mockResolvedValue(existingStep);
       recipeRepository.findById.mockResolvedValue(recipe);
-      atomRepository.update.mockResolvedValue({} as any);
+      atomRepository.update.mockResolvedValue({
+        id: 'atom-123',
+        canonicalId: 'atom-canonical',
+        title: 'Updated Atom',
+        type: AtomType.MICROLECTURE,
+        locale: 'es-AR',
+        difficulty: 1,
+        version: '1.0.0',
+        published: false,
+        durationSeconds: 0,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      } as unknown as Atom);
 
       const updatedStep = createMockStep({
         id: 'step-123',
