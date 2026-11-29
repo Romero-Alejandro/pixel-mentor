@@ -36,7 +36,7 @@ S5. The suite must stay green and the coverage delta must be measured, not assum
 | T1 | `SafePromptBuilder` + `TemplatePreprocessor` (prompt feature, 0% lines each) | S1-S3, S5 | done — 41 tests, 0% → 100% and 88.3% lines |
 | T2 | `LessonEvaluator` 3-step flow with a mocked LLM client | S1, S4 | done — 10 tests, 0% → 75.86% lines (`26db3fa`) |
 | T3 | `app.ts`: middleware wiring and `trust proxy` / `req.ip` | S1, S4 | done — 4 tests, verified headers and `req.ip` (`e66171d`) |
-| T4 | Recipe use-cases `add-step`, `update-step`, `create-recipe` | S1, S4 | done — 13 tests, covered execution, validation, errors |
+| T4 | Recipe use-cases `add-step`, `update-step`, `create-recipe` | S1, S4 | done — 13 tests, covered execution, validation, errors (`0d09b09`) |
 
 Deliberately excluded: `clinical-calculator.service.ts` (0%, 55 lines). Its own docblock
 says it is a placeholder simulation driven by a hash-based RNG, not a clinical
