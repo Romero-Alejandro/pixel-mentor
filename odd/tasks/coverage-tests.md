@@ -34,7 +34,7 @@ S5. The suite must stay green and the coverage delta must be measured, not assum
 | ID | Scope | Spec | Status |
 |----|-------|------|--------|
 | T1 | `SafePromptBuilder` + `TemplatePreprocessor` (prompt feature, 0% lines each) | S1-S3, S5 | done — 41 tests, 0% → 100% and 88.3% lines |
-| T2 | `LessonEvaluator` 3-step flow with a mocked LLM client | S1, S4 | pending |
+| T2 | `LessonEvaluator` 3-step flow with a mocked LLM client | S1, S4 | done — 10 tests, 0% → 75.86% lines |
 | T3 | `app.ts`: middleware wiring and `trust proxy` / `req.ip` (0% today, and the path `proxy-addr` sits on) | S1, S4 | pending |
 | T4 | Recipe use-cases `add-step`, `update-step`, `create-recipe` | S1, S4 | pending |
 
@@ -74,3 +74,8 @@ functions**. The remaining uncovered lines are the malformed-template branches o
 L5: one incorrect assumption of mine surfaced during T1: `isTruthy(-1)` is `false`, because
 the documented rule is "Number > 0". The test was fixed to pin the documented rule, not my
 expectation.
+L6: T2 evidence. Full API suite: 1118 tests passing, 0 failures (10 added). Coverage for
+`lesson.evaluator.ts`: 0% → **75.86% lines (66/87)** / **48.93% branches (23/47)** /
+**76.47% functions (13/17)**. Tested constructor validation, 3-step evaluation flow,
+encouragement enforcement, fallback error handling with LLM failure, and schema validation.
+
