@@ -36,7 +36,7 @@ S5. The suite must stay green and the coverage delta must be measured, not assum
 | T1 | `SafePromptBuilder` + `TemplatePreprocessor` (prompt feature, 0% lines each) | S1-S3, S5 | done — 41 tests, 0% → 100% and 88.3% lines |
 | T2 | `LessonEvaluator` 3-step flow with a mocked LLM client | S1, S4 | done — 10 tests, 0% → 75.86% lines (`26db3fa`) |
 | T3 | `app.ts`: middleware wiring and `trust proxy` / `req.ip` | S1, S4 | done — 4 tests, verified headers and `req.ip` (`e66171d`) |
-| T4 | Recipe use-cases `add-step`, `update-step`, `create-recipe` | S1, S4 | pending |
+| T4 | Recipe use-cases `add-step`, `update-step`, `create-recipe` | S1, S4 | done — 13 tests, covered execution, validation, errors |
 
 Deliberately excluded: `clinical-calculator.service.ts` (0%, 55 lines). Its own docblock
 says it is a placeholder simulation driven by a hash-based RNG, not a clinical
@@ -83,5 +83,11 @@ middleware wiring in `apps/api/src/main/app.ts`: `X-Request-Id`, helmet security
 (`nosniff`, `frame-options: DENY`), CORS headers, health endpoint, and `trust proxy`
 behavior (`app.get('trust proxy') === 1`, `req.ip` reflecting `X-Forwarded-For` when
 enabled, and falling back to loopback when undefined).
+L8: T4 evidence. Full API suite: 1135 tests passing, 0 failures (13 added across 3
+test suites). Covered Recipe use-cases: `AddStepUseCase` (successful addition,
+order calculation, validation, not-found, ownership check), `UpdateStepUseCase`
+(successful step update, not-found errors, ownership checks), and
+`CreateRecipeUseCase` (successful recipe creation, validation errors, default values).
+
 
 
