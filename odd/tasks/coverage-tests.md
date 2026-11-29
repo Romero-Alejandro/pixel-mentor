@@ -34,7 +34,7 @@ S5. The suite must stay green and the coverage delta must be measured, not assum
 | ID | Scope | Spec | Status |
 |----|-------|------|--------|
 | T1 | `SafePromptBuilder` + `TemplatePreprocessor` (prompt feature, 0% lines each) | S1-S3, S5 | done — 41 tests, 0% → 100% and 88.3% lines |
-| T2 | `LessonEvaluator` 3-step flow with a mocked LLM client | S1, S4 | done — 10 tests, 0% → 75.86% lines |
+| T2 | `LessonEvaluator` 3-step flow with a mocked LLM client | S1, S4 | done — 10 tests, 0% → 75.86% lines (`26db3fa`) |
 | T3 | `app.ts`: middleware wiring and `trust proxy` / `req.ip` (0% today, and the path `proxy-addr` sits on) | S1, S4 | pending |
 | T4 | Recipe use-cases `add-step`, `update-step`, `create-recipe` | S1, S4 | pending |
 
