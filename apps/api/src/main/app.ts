@@ -106,7 +106,7 @@ export function createApp(deps: AppDependencies): Express {
   if (config.TRUST_PROXY !== undefined) {
     app.set(
       'trust proxy',
-      /^\d+$/.test(config.TRUST_PROXY) ? Number(config.TRUST_PROXY) : config.TRUST_PROXY,
+      /^\d+$/.test(String(config.TRUST_PROXY)) ? Number(config.TRUST_PROXY) : config.TRUST_PROXY,
     );
   }
 
